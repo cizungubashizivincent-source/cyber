@@ -25,12 +25,28 @@ jobs:
       - name: Grant execute permission for gradlew
         run: chmod +x gradlew
 
-      - name: Build Release APK
+      - name: Create keystore
+        env:
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
         run: |
-          echo "KEY_ALIAS=$KEY_ALIAS" >> local.properties
-          echo "KEY_PASSWORD=$KEY_PASSWORD" >> local.properties
-          echo "KEYSTORE_PASSWORD=$KEYSTORE_PASSWORD" >> local.properties
-          ./gradlew assembleRelease
+          mkdir -p keystore
+          keytool -genkeypair -v \
+            -keystore keystore/release.keystore \
+            -alias "${KEY_ALIAS}" \
+            -keyalg RSA -keysize 2048 -validity 10000 \
+            -storepass "${KEYSTORE_PASSWORD}" \
+            -keypass "${KEY_PASSWORD}" \
+            -dname "CN=Phisher, OU=Dev, O=Phisher, L=Paris, ST=ID, C=FR"
+
+      - name: Build Release APK
+        env:
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEYSTORE_FILE: keystore/release.keystore
+        run: ./gradlew assembleRelease
 
       - name: Upload APK artifact
         uses: actions/upload-artifact@v4
