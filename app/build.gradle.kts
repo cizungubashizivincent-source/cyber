@@ -20,7 +20,7 @@ android {
             storeFile = rootProject.file(System.getenv("KEYSTORE_FILE") ?: "keystore/release.keystore")
             storePassword = System.getenv("KEYSTORE_PASSWORD")
             keyAlias = System.getenv("KEY_ALIAS")
-            keyPassword = System.getenv("KEY_PASSWORD")
+            keyPassword = System.getenv("KEYSTORE_PASSWORD")
         }
     }
 
