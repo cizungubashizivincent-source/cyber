@@ -32,6 +32,12 @@ object FakeAccountGenerator {
 
     private val LANGUAGES = listOf("fr", "en", "es", "de", "pt", "it", "nl")
 
+    // Prénoms féminins → portraits women, sinon men
+    private val FEMALE_NAMES = setOf(
+        "Clara", "Emma", "Léa", "Chloé", "Manon", "Camille", "Jade", "Inès",
+        "Louise", "Sarah", "Nina", "Zoé", "Alice", "Juliette", "Margaux", "Lina"
+    )
+
     private const val BATCH_SIZE = 100
 
     fun generate(count: Int): List<FakeAccount> {
@@ -60,6 +66,7 @@ object FakeAccountGenerator {
                     name = name,
                     email = email,
                     password = password,
+                    avatarUrl = generateAvatarUrl(firstName),
                     timezone = timezone,
                     language = language,
                     status = "pending"
@@ -84,5 +91,12 @@ object FakeAccountGenerator {
     private fun generatePassword(): String {
         val chars = "abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!@#$%"
         return (1..12).map { chars.random() }.joinToString("")
+    }
+
+    // Photos réalistes gratuites (randomuser.me) — homme ou femme selon le prénom
+    private fun generateAvatarUrl(firstName: String): String {
+        val folder = if (firstName in FEMALE_NAMES) "women" else "men"
+        val index = Random.nextInt(1, 100)
+        return "https://randomuser.me/api/portraits/$folder/$index.jpg"
     }
 }

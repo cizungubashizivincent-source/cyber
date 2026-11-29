@@ -105,9 +105,9 @@ object ActionPlanner {
 
         for (account in accounts) {
             // 1 like — heure aléatoire dans les 7 prochains jours
-            val likeTime = now.plusDays(Random.nextInt(0, 7))
-                .plusHours(Random.nextInt(6, 23))
-                .plusMinutes(Random.nextInt(0, 60))
+            val likeTime = now.plusDays(Random.nextInt(0, 7).toLong())
+                .plusHours(Random.nextInt(6, 23).toLong())
+                .plusMinutes(Random.nextInt(0, 60).toLong())
             actions.add(
                 EngagementAction(
                     accountId = account.id ?: 0L,
@@ -118,9 +118,9 @@ object ActionPlanner {
             )
 
             // 1 commentaire — heure aléatoire différente
-            val commentTime = now.plusDays(Random.nextInt(0, 7))
-                .plusHours(Random.nextInt(6, 23))
-                .plusMinutes(Random.nextInt(0, 60))
+            val commentTime = now.plusDays(Random.nextInt(0, 7).toLong())
+                .plusHours(Random.nextInt(6, 23).toLong())
+                .plusMinutes(Random.nextInt(0, 60).toLong())
             val comment = COMMENTS.random()
             actions.add(
                 EngagementAction(
@@ -133,9 +133,9 @@ object ActionPlanner {
             )
 
             // 1 abonnement — heure aléatoire différente
-            val subscribeTime = now.plusDays(Random.nextInt(0, 7))
-                .plusHours(Random.nextInt(6, 23))
-                .plusMinutes(Random.nextInt(0, 60))
+            val subscribeTime = now.plusDays(Random.nextInt(0, 7).toLong())
+                .plusHours(Random.nextInt(6, 23).toLong())
+                .plusMinutes(Random.nextInt(0, 60).toLong())
             actions.add(
                 EngagementAction(
                     accountId = account.id ?: 0L,

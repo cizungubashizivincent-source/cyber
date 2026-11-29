@@ -2,6 +2,8 @@ package com.phisher.facebook
 
 import com.phisher.facebook.models.EngagementAction
 import okhttp3.*
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
 import java.time.LocalDateTime
 

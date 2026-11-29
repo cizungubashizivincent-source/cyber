@@ -6,6 +6,8 @@ import com.phisher.facebook.models.EngagementAction
 import com.phisher.facebook.models.EngagementStats
 import com.phisher.facebook.models.FakeAccount
 import okhttp3.*
+import okhttp3.MediaType.Companion.toMediaType
+import okhttp3.RequestBody.Companion.toRequestBody
 import java.io.IOException
 
 class SupabaseClient(
@@ -227,7 +229,7 @@ class SupabaseClient(
                     val body = response.body?.string()
                     if (body != null && body.startsWith("[")) {
                         val type = object : TypeToken<List<EngagementStats>>() {}.type
-                        val list = gson.fromJson(body, type)
+                        val list: List<EngagementStats>? = gson.fromJson(body, type)
                         callback(list?.firstOrNull())
                     } else {
                         callback(null)
