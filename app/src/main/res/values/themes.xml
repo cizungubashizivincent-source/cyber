@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="Theme.Facebook" parent="Theme.MaterialComponents.Light.NoActionBar">
+        <item name="colorPrimary">#1877F2</item>
+        <item name="colorPrimaryVariant">#166FE5</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+        <item name="colorSecondary">#42B72A</item>
+        <item name="android:statusBarColor">#F0F2F5</item>
+        <item name="android:windowBackground">#F0F2F5</item>
+    </style>
+</resources>

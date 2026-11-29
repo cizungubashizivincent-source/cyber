@@ -1,0 +1,21 @@
+# Gradle
+.gradle/
+build/
+app/build/
+
+# IDE
+.idea/
+*.iml
+.vscode/
+.DS_Store
+
+# APK outputs
+*.apk
+*.aab
+
+# Local config
+local.properties
+.env
+
+# Captures (si tu les gardes localement)
+captures/
